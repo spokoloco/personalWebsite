@@ -18,6 +18,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/fraunces": "^6.0.2",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.3",
@@ -26,10 +27,13 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
+    "@fontsource/fraunces": "^6.0.2",
     "@playwright/test": "^1.66.1",
     "@types/node": "^22.20.8",
     "eslint": "^10.17.0",
     "eslint-plugin-astro": "^3.2.3",
+    "satori": "^0.67.1",
+    "sharp": "^0.35.6",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.78.0",
     "vitest": "^5.1.2"

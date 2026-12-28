@@ -1,9 +1,25 @@
 ---
 import Dimmer from "./Dimmer.astro";
+
+interface Props {
+  onStage?: boolean;
+}
+
+const { onStage = false } = Astro.props;
+const links = [
+  { href: "/company", label: "The Company" },
+  { href: "/stage-door", label: "Stage Door" },
+];
+const here = Astro.url.pathname.replace(/\/$/, "");
 ---
 
-<header class="flex items-center justify-between gap-4 px-4 py-4 sm:px-10 sm:py-6">
-  <a href="/" class="flex items-center gap-3">
+<header
+  class:list={[
+    "flex flex-wrap items-center gap-x-8 gap-y-2 px-4 py-4 sm:px-10 sm:py-6",
+    { "on-stage text-ink": onStage },
+  ]}
+>
+  <a href="/" class="mr-auto flex items-center gap-3">
     {/* The small-size mark. The full one blurs below about 64px. */}
     <img src="/favicon.svg" alt="" width="48" height="48" class="max-sm:size-10" />
     <span class="font-display leading-tight">
@@ -11,5 +27,30 @@ import Dimmer from "./Dimmer.astro";
       <span class="text-muted block text-sm sm:text-base">Dramatis Labs</span>
     </span>
   </a>
+  <nav aria-label="Main" class="max-md:order-last max-md:w-full">
+    <ul class="flex gap-x-6">
+      {
+        links.map(({ href, label }) => (
+          <li>
+            <a
+              {href}
+              aria-current={here === href ? "page" : undefined}
+              class="font-display inline-flex min-h-11 items-center text-lg decoration-(--gilt) decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline"
+            >
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
   <Dimmer />
 </header>
+
+<style>
+  .on-stage {
+    /* The velvet is dark in both themes, so the text and logo use their dark-theme colors. */
+    color-scheme: dark;
+    background: var(--curtain-shade) url("../assets/stage/pleat.webp") 50% 0 / 22.5rem 100%;
+  }
+</style>

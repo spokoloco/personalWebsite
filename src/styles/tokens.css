@@ -9,9 +9,6 @@
   --muted: light-dark(#6b5f55, #b5aa9c);
   --accent: light-dark(#8e1b1b, #e0675d);
   --gilt: light-dark(#b8892b, #d9a84a);
-  --curtain: light-dark(#8e1b1b, #7d1919);
   --curtain-shade: light-dark(#681111, #480b0b);
-  --curtain-ink: light-dark(#f5efe3, #ede6d8);
-  --stage: light-dark(#2a1a12, #1c110b);
   --footlight: light-dark(#ffd98a, #f2bd5c);
 }

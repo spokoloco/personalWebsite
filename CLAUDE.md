@@ -16,7 +16,6 @@ These are open. Leave a comment on the issue instead of guessing.
 - Whether to name an employer on the site
 - Whether agents or Brett and Claude build the early milestones
 - Headshot or illustrated portrait
-- Whether to link LinkedIn
 - The final display serif (Fraunces is a placeholder, set once in `src/styles/global.css`)
 
 ## Before you open a PR
@@ -48,5 +47,6 @@ Run `npm run typecheck && npm run lint && npm run build && npm test`. The browse
 
 - `brand/` holds the logo sources. `public/favicon.svg` is a copy of `brand/favicon.svg`; update both together. Below about 64px, use the favicon version of the mark, because the full one blurs.
 - `public/lockup.svg` is `brand/lockup.svg` with its text converted to Fraunces outlines, because an SVG image cannot use the page's fonts. Redo it if the display serif changes.
+- `src/assets/stage/` holds the cover's velvet (a tied-back drape, one repeating swag, and the pleats behind the header) and the stage door. They are rendered images. The right drape is the left one mirrored.
 - `src/layouts/Base.astro` holds the document head, header, and footer shared by every page. Pages supply only their `<main>`.
 - `tests/e2e/pages.spec.ts` runs the quality-bar checks on every route. Add each new page to its list.

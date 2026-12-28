@@ -1,0 +1,83 @@
+---
+import door from "../assets/stage/door.webp";
+import { pages } from "../data/pages";
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title={pages["stage-door"].title}
+  description={pages["stage-door"].description}
+  image="/og/stage-door.png"
+>
+  <main
+    class="mx-auto grid w-full max-w-6xl grow items-center gap-x-16 gap-y-12 px-4 pt-10 pb-12 sm:px-10 md:grid-cols-[1fr_20rem]"
+  >
+    <div>
+      <h1
+        class="font-display text-[clamp(3.25rem,10vw,7.5rem)] leading-[0.92] font-semibold tracking-tight"
+      >
+        Stage Door
+      </h1>
+      <p class="font-display mt-8 max-w-[32ch] text-xl text-balance sm:text-2xl">
+        This is where you catch people after the show.
+      </p>
+      <dl class="mt-10 grid gap-6 text-lg">
+        <div>
+          <dt class="font-display text-xl font-semibold">GitHub</dt>
+          <dd>
+            <a
+              class="text-accent inline-flex min-h-11 items-center underline underline-offset-4"
+              href="https://github.com/spokoloco">github.com/spokoloco</a
+            >
+          </dd>
+        </div>
+        <div>
+          <dt class="font-display text-xl font-semibold">LinkedIn</dt>
+          <dd>
+            <a
+              class="text-accent inline-flex min-h-11 items-center underline underline-offset-4"
+              href="https://www.linkedin.com/in/brett-brewster-ut">linkedin.com/in/brett-brewster-ut</a
+            >
+          </dd>
+        </div>
+        <div>
+          <dt class="font-display text-xl font-semibold">Email</dt>
+          <dd class="mt-2">The mailbox isn't up yet. The address will go here.</dd>
+        </div>
+      </dl>
+    </div>
+
+    {/* The page's one flourish: the lamp over the door, which glows brighter with the house lights down. */}
+    <div class="lamplit max-md:hidden">
+      <img src={door.src} alt="" width="300" height="490" loading="lazy" />
+    </div>
+  </main>
+</Base>
+
+<style>
+  .lamplit {
+    position: relative;
+    justify-self: center;
+    isolation: isolate;
+  }
+
+  .lamplit::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    /* Centered on the bulb, 19% of the way down the picture. */
+    inset: calc(19% - 17rem) calc(50% - 17rem) auto;
+    height: 34rem;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--footlight) 60%, transparent),
+      color-mix(in srgb, var(--footlight) 22%, transparent) 40%,
+      color-mix(in srgb, var(--footlight) 6%, transparent) 72%,
+      transparent
+    );
+  }
+
+  .lamplit img {
+    filter: drop-shadow(0 0.75rem 0.75rem rgb(0 0 0 / 0.35));
+  }
+</style>
