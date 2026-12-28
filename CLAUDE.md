@@ -47,7 +47,7 @@ Run `npm run typecheck && npm run lint && npm run build && npm test`. The browse
 - `brand/` holds the logo sources. `public/favicon.svg` is a copy of `brand/favicon.svg`; update both together. Below about 64px, use the favicon version of the mark, because the full one blurs.
 - `public/lockup.svg` is `brand/lockup.svg` with its text converted to Fraunces outlines, because an SVG image cannot use the page's fonts. Redo it if the display serif changes.
 - `src/assets/stage/` holds the cover's velvet (a tied-back drape, one repeating swag, and the pleats behind the header) and the stage door. They are rendered images. The right drape is the left one mirrored.
-- `src/assets/portrait/portrait.webp` is the engraved portrait on the about page, drawn from a photo of Brett. Keep the photo itself out of this repo.
+- `src/assets/portrait/portrait.webp` is the illustrated portrait on the about page, drawn from a photo of Brett. Keep the photo itself out of this repo.
 - `src/layouts/Base.astro` holds the document head, header, and footer shared by every page. Pages supply only their `<main>`.
 - `tests/e2e/pages.spec.ts` runs the quality-bar checks on every route. Add each new page to its list.
 - Projects are Markdown files in `src/content/projects/`. The file name is the page's address.
