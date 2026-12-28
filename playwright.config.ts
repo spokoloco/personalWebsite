@@ -22,7 +22,6 @@ export default defineConfig({
       env: {
         NOTES_DIR: "tests/fixtures/notes",
         PROJECTS_DIR: "tests/fixtures/projects",
-        BUILD_RECORD: "tests/fixtures/build-record.json",
       },
       url: "http://localhost:4322",
       reuseExistingServer: false,
