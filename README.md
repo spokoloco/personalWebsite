@@ -21,6 +21,7 @@ npm run dev
 | `npm run typecheck` | Check types with `astro check` |
 | `npm run lint` | Run ESLint |
 | `npm run check:links` | Check the built site for links to missing outside pages |
+| `npm run check:lighthouse` | Check that every built page scores 95 or more in Lighthouse on mobile |
 | `npm test` | Run unit tests, then browser and accessibility tests against the built site |
 
 Before the first `npm test`, run `npx playwright install chromium` and `npm run build`.

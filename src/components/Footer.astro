@@ -1,15 +1,24 @@
-<footer class="flex flex-col items-center gap-4 px-4 pt-12 pb-8 text-center text-sm">
-  <img
-    src="/lockup.svg"
-    alt="Dramatis Labs: software with a dramatic flair"
-    width="288"
-    height="80"
-  />
-  <p>
-    A Dramatis Labs production · © {new Date().getFullYear()}
-    <a
-      class="ml-3 inline-block underline underline-offset-4"
-      href="https://github.com/spokoloco/personalWebsite">Source</a
-    >
-  </p>
+{/* Pointing at the footer tips the logo over and wishes the visitor luck. */}
+<footer class="px-4 pt-12 pb-8 text-center text-sm">
+  <div class="group mx-auto flex w-fit flex-col items-center gap-4">
+    <img
+      class="origin-bottom-left group-hover:-rotate-3 motion-safe:transition-transform"
+      src="/lockup.svg"
+      alt="Dramatis Labs: software with a dramatic flair"
+      width="288"
+      height="80"
+    />
+    <p>
+      <span class="inline-grid *:col-start-1 *:row-start-1 motion-safe:*:transition-opacity">
+        <span class="group-hover:opacity-0">
+          A Dramatis Labs production · © {new Date().getFullYear()}
+        </span>
+        <span class="opacity-0 group-hover:opacity-100" aria-hidden="true">Break a leg!</span>
+      </span>
+      <a
+        class="ml-3 inline-block underline underline-offset-4"
+        href="https://github.com/spokoloco/personalWebsite">Source</a
+      >
+    </p>
+  </div>
 </footer>

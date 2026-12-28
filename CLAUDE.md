@@ -53,5 +53,6 @@ Run `npm run typecheck && npm run lint && npm run build && npm test`. The browse
 - Projects are Markdown files in `src/content/projects/`. The file name is the page's address.
 - `src/data/build-record.json` is written by `scripts/build-record.ts`, which a nightly workflow runs. Never edit it by hand. It counts merged PRs by label and skips the workflow's own PRs.
 - `npm run check:links` fails if a built page links to a missing outside page. CI runs it in the `build` job.
+- `npm run check:lighthouse` fails if a built page scores under 95 in any Lighthouse category on mobile. CI runs it in the `test` job.
 - Program Notes are Markdown files in `src/content/notes/`. `draft: true` keeps one out of the built site, but not out of this public repo, so commit a note only once Brett has approved it.
 - `tests/e2e/notes.spec.ts` and `tests/e2e/now-playing.spec.ts` run against a second build made from `tests/fixtures/`, so they never depend on real content.
