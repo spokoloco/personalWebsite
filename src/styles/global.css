@@ -5,6 +5,8 @@
 @theme inline {
   --color-paper: var(--paper);
   --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
   --color-curtain-ink: var(--curtain-ink);
   /* Provisional: the final display serif is an open question in the spec. */
   --font-display: "Fraunces Variable", Georgia, serif;
@@ -12,4 +14,9 @@
 
 :root {
   color-scheme: light dark;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }

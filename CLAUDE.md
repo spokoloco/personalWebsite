@@ -38,7 +38,7 @@ Run `npm run typecheck && npm run lint && npm run build && npm test`. The browse
 
 ## Design
 
-- Colors come from `src/styles/tokens.css`. Do not hard-code them in pages.
+- Colors come from `src/styles/tokens.css`. Do not hard-code them in pages, and do not use `prefers-color-scheme` in styles: the dimmer switch sets `color-scheme` on `<html>`, and `light-dark()` follows it.
 - Gilt is for decoration only. On light paper it is too pale for text.
 - One flourish per page. It must be instant under `prefers-reduced-motion` and never delay content.
 - Load at most 3 font files.
@@ -47,4 +47,6 @@ Run `npm run typecheck && npm run lint && npm run build && npm test`. The browse
 ## Files
 
 - `brand/` holds the logo sources. `public/favicon.svg` is a copy of `brand/favicon.svg`; update both together. Below about 64px, use the favicon version of the mark, because the full one blurs.
-- `src/layouts/Base.astro` holds the document head shared by every page.
+- `public/lockup.svg` is `brand/lockup.svg` with its text converted to Fraunces outlines, because an SVG image cannot use the page's fonts. Redo it if the display serif changes.
+- `src/layouts/Base.astro` holds the document head, header, and footer shared by every page. Pages supply only their `<main>`.
+- `tests/e2e/pages.spec.ts` runs the quality-bar checks on every route. Add each new page to its list.

@@ -6,17 +6,6 @@ import Base from "../layouts/Base.astro";
   title="Brett Brewster · Dramatis Labs"
   description="The portfolio of Brett Brewster is in rehearsal. Curtain up soon."
 >
-  <header
-    class="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-4 sm:px-10 sm:py-6"
-  >
-    <p class="font-display text-2xl font-semibold sm:text-3xl">Brett Brewster</p>
-    <p class="font-display flex items-center gap-2 text-lg">
-      {/* The small-size mark. The full one blurs below about 64px. */}
-      <img src="/favicon.svg" alt="" width="40" height="40" />
-      Dramatis Labs
-    </p>
-  </header>
-
   <main class="flex grow flex-col">
     <div class="house grid grow place-items-center px-4 py-24">
       <div class="curtain" aria-hidden="true"></div>
@@ -31,11 +20,6 @@ import Base from "../layouts/Base.astro";
       Software with a dramatic flair.
     </p>
   </main>
-
-  <footer class="px-4 pt-6 pb-8 text-center text-sm">
-    A Dramatis Labs production · © {new Date().getFullYear()} ·
-    <a class="underline underline-offset-4" href="https://github.com/spokoloco/personalWebsite">Source</a>
-  </footer>
 </Base>
 
 <style>

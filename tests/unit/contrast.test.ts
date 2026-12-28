@@ -3,10 +3,12 @@ import { describe, expect, it } from "vitest";
 
 // axe cannot judge text that sits on a gradient, so the curtain's contrast is checked here.
 const css = readFileSync("src/styles/tokens.css", "utf8");
-const [light = "", dark = ""] = css.split("@media (prefers-color-scheme: dark)");
 
-function luminance(block: string, token: string): number {
-  const hex = block.match(new RegExp(`--${token}: #([0-9a-f]{6});`))?.[1];
+type Theme = "light" | "dark";
+
+function luminance(theme: Theme, token: string): number {
+  const pair = css.match(new RegExp(`--${token}: light-dark\\(#([0-9a-f]{6}), #([0-9a-f]{6})\\);`));
+  const hex = pair?.[theme === "light" ? 1 : 2];
   if (!hex) throw new Error(`Token --${token} not found`);
   const [r, g, b] = [0, 2, 4].map((i) => {
     const c = parseInt(hex.slice(i, i + 2), 16) / 255;
@@ -15,23 +17,23 @@ function luminance(block: string, token: string): number {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
-function contrast(block: string, a: string, b: string): number {
-  const [hi, lo] = [luminance(block, a), luminance(block, b)].sort((x, y) => y - x) as [
+function contrast(theme: Theme, a: string, b: string): number {
+  const [hi, lo] = [luminance(theme, a), luminance(theme, b)].sort((x, y) => y - x) as [
     number,
     number,
   ];
   return (hi + 0.05) / (lo + 0.05);
 }
 
-describe.each([
-  ["light", light],
-  ["dark", dark],
-])("%s theme", (_, block) => {
+describe.each<Theme>(["light", "dark"])("%s theme", (theme) => {
   it.each([
     ["ink", "paper"],
+    ["muted", "paper"],
+    ["accent", "paper"],
     ["curtain-ink", "curtain"],
     ["curtain-ink", "curtain-shade"],
+    ["curtain-ink", "stage"],
   ])("%s on %s meets WCAG AA", (text, background) => {
-    expect(contrast(block, text, background)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(theme, text, background)).toBeGreaterThanOrEqual(4.5);
   });
 });
