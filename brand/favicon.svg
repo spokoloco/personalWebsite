@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Small-size mark: same cube and face colors; masks reduced to a smile and a frown so they survive 16-32px. -->
+  <style>
+    .ink   { stroke: #1E1A17; }
+    .paper { fill: #F5EFE3; }
+    .papers{ stroke: #F5EFE3; }
+    .red   { fill: #8E1B1B; }
+    .gilt  { fill: #B8892B; }
+    .line  { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    @media (prefers-color-scheme: dark) {
+      .ink   { stroke: #EDE6D8; }
+      .paper { fill: #2A2420; }
+      .papers{ stroke: #EDE6D8; }
+      .red   { fill: #C7413A; }
+      .gilt  { fill: #D9A84A; }
+    }
+  </style>
+  <path class="gilt"  d="M100 14 L174 57 L100 100 L26 57 Z"/>
+  <path class="paper" d="M26 57 L100 100 L100 186 L26 143 Z"/>
+  <path class="red"   d="M100 100 L174 57 L174 143 L100 186 Z"/>
+  <path class="ink line"    stroke-width="12" d="M45 108 Q63 140 81 129"/>
+  <path class="papers line" stroke-width="12" d="M119 141 Q137 110 155 120"/>
+  <g class="ink line" stroke-width="10">
+    <path d="M100 14 L174 57 L174 143 L100 186 L26 143 L26 57 Z"/>
+    <path d="M26 57 L100 100 L174 57 M100 100 L100 186"/>
+  </g>
+</svg>

@@ -1,0 +1,103 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="Brett Brewster · Dramatis Labs"
+  description="The portfolio of Brett Brewster is in rehearsal. Curtain up soon."
+>
+  <header
+    class="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-4 sm:px-10 sm:py-6"
+  >
+    <p class="font-display text-2xl font-semibold sm:text-3xl">Brett Brewster</p>
+    <p class="font-display flex items-center gap-2 text-lg">
+      {/* The small-size mark. The full one blurs below about 64px. */}
+      <img src="/favicon.svg" alt="" width="40" height="40" />
+      Dramatis Labs
+    </p>
+  </header>
+
+  <main class="flex grow flex-col">
+    <div class="house grid grow place-items-center px-4 py-24">
+      <div class="curtain" aria-hidden="true"></div>
+      <div class="valance" aria-hidden="true"></div>
+      <h1
+        class="font-display text-curtain-ink relative text-center text-[clamp(3.25rem,13vw,10rem)] leading-[0.95] font-semibold tracking-tight text-balance"
+      >
+        Curtain up soon
+      </h1>
+    </div>
+    <p class="font-display px-4 pt-8 text-center text-xl text-balance sm:text-2xl">
+      Software with a dramatic flair.
+    </p>
+  </main>
+
+  <footer class="px-4 pt-6 pb-8 text-center text-sm">
+    A Dramatis Labs production · © {new Date().getFullYear()} ·
+    <a class="underline underline-offset-4" href="https://github.com/spokoloco/personalWebsite">Source</a>
+  </footer>
+</Base>
+
+<style>
+  .house {
+    --fold: clamp(3.5rem, 8vw, 7rem);
+    --gap: 2.25rem;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 24rem;
+    background: linear-gradient(to top, var(--footlight), var(--stage) 6rem);
+  }
+
+  .curtain,
+  .valance {
+    position: absolute;
+    z-index: -1;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--curtain-shade) 0,
+      var(--curtain) calc(var(--fold) * 0.45),
+      var(--curtain) calc(var(--fold) * 0.6),
+      var(--curtain-shade) var(--fold)
+    );
+    /* A solid sheet on top, one rounded scallop per fold along the hem. */
+    mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--hem) + 1px) no-repeat,
+      radial-gradient(50% 100% at 50% 0, #000 97%, transparent) 0 100% / var(--fold) var(--hem)
+        repeat-x;
+  }
+
+  .curtain {
+    --hem: 0.9rem;
+    inset: 0 0 var(--gap);
+    /* The page's one flourish: the curtain lifts just enough to show the light behind it. */
+    animation: peek 1.6s 0.4s cubic-bezier(0.3, 0, 0.2, 1) backwards;
+  }
+
+  .curtain::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 1.5rem;
+    height: 0.375rem;
+    background: var(--gilt);
+  }
+
+  .valance {
+    --hem: 2rem;
+    inset: 0 0 auto;
+    height: 4rem;
+    filter: brightness(0.8);
+  }
+
+  @keyframes peek {
+    from {
+      transform: translateY(var(--gap));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .curtain {
+      animation: none;
+    }
+  }
+</style>
