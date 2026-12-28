@@ -1,0 +1,26 @@
+/* Color tokens. tests/unit/contrast.test.ts reads this file, so keep one hex value per line. */
+:root {
+  /* House lights up */
+  --paper: #f5efe3;
+  --ink: #1e1a17;
+  --gilt: #b8892b;
+  --curtain: #8e1b1b;
+  --curtain-shade: #681111;
+  --curtain-ink: #f5efe3;
+  --stage: #2a1a12;
+  --footlight: #ffd98a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* House lights down */
+    --paper: #141110;
+    --ink: #ede6d8;
+    --gilt: #d9a84a;
+    --curtain: #7d1919;
+    --curtain-shade: #480b0b;
+    --curtain-ink: #ede6d8;
+    --stage: #1c110b;
+    --footlight: #f2bd5c;
+  }
+}

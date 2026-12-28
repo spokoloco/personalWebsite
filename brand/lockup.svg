@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" role="img" aria-labelledby="t">
+  <title id="t">Dramatis Labs</title>
+  <!-- Generated from mark.svg. Text uses Fraunces with Georgia fallback; convert to outlines before printing or sending out. -->
+  <style>
+    .ink   { stroke: #1E1A17; }
+    .paper { fill: #F5EFE3; }
+    .red   { fill: #8E1B1B; }
+    .gilt  { fill: #B8892B; }
+    .redstroke { stroke: #8E1B1B; }
+    .line  { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    @media (prefers-color-scheme: dark) {
+      .ink   { stroke: #EDE6D8; }
+      .paper { fill: #2A2420; }
+      .red   { fill: #C7413A; }
+      .gilt  { fill: #D9A84A; }
+      .redstroke { stroke: #C7413A; }
+    }
+      .word { fill: #1E1A17; } .labs { fill: #8E1B1B; } .tag { fill: #6B5F55; }
+    @media (prefers-color-scheme: dark) { .word { fill: #EDE6D8; } .labs { fill: #D9A84A; } .tag { fill: #B5AA9C; } }
+  </style>
+  <defs>
+    <path id="mask" d="M14 10 Q50 2 86 10 L86 46 Q86 82 50 94 Q14 82 14 46 Z"/>
+  </defs>
+  <g><!-- faces -->
+  <path class="gilt"  d="M100 20 L169.28 60 L100 100 L30.72 60 Z"/>
+  <path class="paper" d="M30.72 60 L100 100 L100 180 L30.72 140 Z"/>
+  <path class="red"   d="M100 100 L169.28 60 L169.28 140 L100 180 Z"/>
+
+  <!-- comedy: left face, outlined -->
+  <g transform="matrix(.6928 .4 0 .8 30.72 60)">
+    <use href="#mask" class="paper ink line" stroke-width="5" vector-effect="non-scaling-stroke"/>
+    <g class="ink line" stroke-width="5" vector-effect="non-scaling-stroke">
+      <path d="M28 40 Q36 30 44 40" vector-effect="non-scaling-stroke"/>
+      <path d="M56 40 Q64 30 72 40" vector-effect="non-scaling-stroke"/>
+      <path d="M30 58 Q50 82 70 58" vector-effect="non-scaling-stroke"/>
+    </g>
+  </g>
+
+  <!-- tragedy: right face, knocked out of the red -->
+  <g transform="matrix(.6928 -.4 0 .8 100 100)">
+    <use href="#mask" class="paper"/>
+    <g class="line redstroke" stroke-width="5">
+      <path d="M28 36 Q36 44 44 36" vector-effect="non-scaling-stroke"/>
+      <path d="M56 36 Q64 44 72 36" vector-effect="non-scaling-stroke"/>
+      <path d="M32 76 Q50 56 68 76" vector-effect="non-scaling-stroke"/>
+    </g>
+  </g>
+
+  <!-- cube edges on top -->
+  <g class="ink line" stroke-width="6">
+    <path d="M100 20 L169.28 60 L169.28 140 L100 180 L30.72 140 L30.72 60 Z"/>
+    <path d="M30.72 60 L100 100 L169.28 60 M100 100 L100 180"/>
+  </g>
+</g>
+  <text class="word" x="200" y="112" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="86" letter-spacing="2">DRAMATIS</text>
+  <text class="labs" x="204" y="150" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="30" letter-spacing="17">LABS</text>
+  <text class="tag" x="352" y="148" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="22">software with a dramatic flair</text>
+</svg>
