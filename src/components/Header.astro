@@ -7,6 +7,7 @@ interface Props {
 
 const { onStage = false } = Astro.props;
 const links = [
+  { href: "/now-playing", label: "Now Playing" },
   { href: "/company", label: "The Company" },
   { href: "/notes", label: "Program Notes" },
   { href: "/stage-door", label: "Stage Door" },
@@ -28,10 +29,9 @@ const here = `/${Astro.url.pathname.split("/")[1]}`;
       <span class="text-muted block text-sm sm:text-base">Dramatis Labs</span>
     </span>
   </a>
-  <nav aria-label="Main" class="max-md:order-last max-md:w-full">
-    {/* On phones the gaps shrink so the links share one line down to 360px. Below that they
-        take two, and the height is reserved so the page does not jump when the font arrives. */}
-    <ul class="flex flex-wrap gap-x-6 max-sm:gap-x-[clamp(0.625rem,50vw-10.7rem,1.5rem)] max-[359px]:min-h-22">
+  <nav aria-label="Main" class="max-lg:order-last max-lg:w-full">
+    {/* Four links never fit one line on a phone, so there they are always two by two. */}
+    <ul class="flex gap-x-6 max-sm:grid max-sm:grid-cols-[auto_auto] max-sm:justify-start">
       {
         links.map(({ href, label }) => (
           <li>

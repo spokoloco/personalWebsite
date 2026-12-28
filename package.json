@@ -13,6 +13,7 @@
     "preview": "astro preview",
     "typecheck": "astro check",
     "lint": "eslint .",
+    "check:links": "node scripts/check-links.ts",
     "test": "npm run test:unit && npm run test:e2e",
     "test:unit": "vitest run",
     "test:e2e": "playwright test"

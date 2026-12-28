@@ -16,10 +16,14 @@ export default defineConfig({
       reuseExistingServer: !process.env.CI,
     },
     {
-      // The site built from test notes, for notes.spec.ts.
+      // The site built from tests/fixtures, for notes.spec.ts and now-playing.spec.ts.
       command:
         "npm run build -- --outDir dist-fixture && npm run preview -- --outDir dist-fixture --port 4322 --ignore-lock",
-      env: { NOTES_DIR: "tests/fixtures/notes" },
+      env: {
+        NOTES_DIR: "tests/fixtures/notes",
+        PROJECTS_DIR: "tests/fixtures/projects",
+        BUILD_RECORD: "tests/fixtures/build-record.json",
+      },
       url: "http://localhost:4322",
       reuseExistingServer: false,
     },

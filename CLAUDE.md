@@ -25,7 +25,7 @@ Run `npm run typecheck && npm run lint && npm run build && npm test`. The browse
 - One issue, one small PR. Say what changed and how you verified it.
 - For a bug, write the failing test first. Ship tests with every feature.
 - Justify every new dependency in the PR description. Keep them few and boring.
-- Agent PRs carry a `cast:<role>` label, such as `cast:the-critic`. Human PRs carry no cast label.
+- Agent PRs carry a `cast:<role>` label, such as `cast:the-critic`. PRs that Brett and Claude build together carry `cast:claude`. Human PRs carry no cast label.
 
 ## Quality bar for every page
 
@@ -50,5 +50,8 @@ Run `npm run typecheck && npm run lint && npm run build && npm test`. The browse
 - `src/assets/stage/` holds the cover's velvet (a tied-back drape, one repeating swag, and the pleats behind the header) and the stage door. They are rendered images. The right drape is the left one mirrored.
 - `src/layouts/Base.astro` holds the document head, header, and footer shared by every page. Pages supply only their `<main>`.
 - `tests/e2e/pages.spec.ts` runs the quality-bar checks on every route. Add each new page to its list.
+- Projects are Markdown files in `src/content/projects/`. The file name is the page's address.
+- `src/data/build-record.json` is written by `scripts/build-record.ts`, which a nightly workflow runs. Never edit it by hand. It counts merged PRs by label and skips the workflow's own PRs.
+- `npm run check:links` fails if a built page links to a missing outside page. CI runs it in the `build` job.
 - Program Notes are Markdown files in `src/content/notes/`. `draft: true` keeps one out of the built site, but not out of this public repo, so commit a note only once Brett has approved it.
-- `tests/e2e/notes.spec.ts` runs against a second build made from `tests/fixtures/notes/`, so article tests never depend on real notes.
+- `tests/e2e/notes.spec.ts` and `tests/e2e/now-playing.spec.ts` run against a second build made from `tests/fixtures/`, so they never depend on real content.

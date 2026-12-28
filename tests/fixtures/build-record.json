@@ -1,0 +1,7 @@
+{
+  "generatedAt": "2001-02-04T05:06:07.000Z",
+  "projects": {
+    "agent-made": { "prsMerged": 47, "agentAuthored": 39, "humanReworked": 6 },
+    "hand-made": { "prsMerged": 12, "agentAuthored": 0, "humanReworked": 0 }
+  }
+}

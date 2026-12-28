@@ -12,6 +12,11 @@ export const pages = {
       "Who Brett Brewster is, and the problems solved along the way: legacy migrations, AI tooling, and financial systems.",
     card: "The Company",
   },
+  "now-playing": {
+    title: "Now Playing · Brett Brewster",
+    description: "Projects built by Brett Brewster: what each one is, how it was made, and where to see it.",
+    card: "Now Playing",
+  },
   notes: {
     title: "Program Notes · Brett Brewster",
     description: "Write-ups by Brett Brewster on building software, and on what broke along the way.",
