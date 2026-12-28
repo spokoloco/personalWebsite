@@ -2,7 +2,7 @@
 
 The portfolio of Brett Brewster. A Dramatis Labs production: software with a dramatic flair.
 
-The site is styled as a theatre playbill: a cover, The Company (about), and Stage Door (contact). Projects and write-ups come next.
+The site is styled as a theatre playbill: a cover, The Company (about), Program Notes (write-ups), and Stage Door (contact). Projects come next.
 
 ## Run it
 
