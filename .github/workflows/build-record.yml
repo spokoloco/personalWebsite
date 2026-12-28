@@ -47,3 +47,32 @@ jobs:
             gh pr create --head "$BRANCH" --title "Update the build record" \
               --body "New counts of merged pull requests, written by \`scripts/build-record.ts\`. Select **Approve workflows to run** to start the checks."
           fi
+
+  # Opens an issue when the update fails, and closes it after the next good run.
+  # A run that was stopped or timed out counts as a failure too.
+  report:
+    needs: update
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RESULT: ${{ needs.update.result }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      TITLE: The nightly build record failed
+    steps:
+      - run: |
+          # Anyone can open an issue here, so only one this workflow opened counts.
+          open=$(gh issue list --state open --author "app/github-actions" --limit 100 --json number,title \
+            --jq '[.[] | select(.title == env.TITLE)][0].number // empty')
+          if [ "$RESULT" = success ]; then
+            if [ -n "$open" ]; then gh issue close "$open" --comment "Fixed: $RUN_URL"; fi
+          elif [ -z "$open" ]; then
+            gh issue create --title "$TITLE" --assignee "$GITHUB_REPOSITORY_OWNER" \
+              --body "The count of merged pull requests on the site is not being updated. The log says why: $RUN_URL
+
+          If it could not open a pull request, check **Allow GitHub Actions to create and approve pull requests** under Settings > Actions > General. This issue closes itself after the next good run."
+          fi
