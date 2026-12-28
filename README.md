@@ -34,4 +34,4 @@ Astro and strict TypeScript, styled with Tailwind CSS and the color tokens in `s
 
 - **Code:** [MIT](LICENSE).
 - **Content** (written copy, articles): [CC BY 4.0](LICENSE-CONTENT).
-- **The Dramatis Labs name and logo** (`brand/`, `public/favicon.svg`) are not covered by either license.
+- **The Dramatis Labs name and logo** (`brand/`, `public/favicon.svg`) and **the portrait** (`src/assets/portrait/`) are not covered by either license.

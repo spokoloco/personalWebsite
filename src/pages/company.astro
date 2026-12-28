@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import portrait from "../assets/portrait/portrait.webp";
 import { pages } from "../data/pages";
 import Base from "../layouts/Base.astro";
 
@@ -81,12 +83,22 @@ const bill = [
     >
       The Company
     </h1>
-    <p class="intro font-display mt-10 max-w-[48ch] text-xl leading-relaxed sm:text-2xl">
-      Brett Brewster (Senior Software Engineer) has spent more than 12 years behind the curtain,
-      building and modernizing systems that businesses depend on. Past roles include Migration Lead,
-      Keeper of the Payments, and Third Bug Hunter from the Left. Lately Brett has been adding AI to
-      the cast and making sure it knows its lines. Brett would like to thank the tests.
-    </p>
+    <div class="mt-10 grid items-start gap-x-14 gap-y-8 md:grid-cols-[1fr_20rem]">
+      <p class="intro font-display max-w-[48ch] text-xl leading-relaxed sm:text-2xl">
+        Brett Brewster (Senior Software Engineer) has spent more than 12 years behind the curtain,
+        building and modernizing systems that businesses depend on. Past roles include Migration Lead,
+        Keeper of the Payments, and Third Bug Hunter from the Left. Lately Brett has been adding AI to
+        the cast and making sure it knows its lines. Brett would like to thank the tests.
+      </p>
+      <Image
+        class="portrait w-56 sm:w-64 md:w-full"
+        src={portrait}
+        alt="Engraved playbill portrait of Brett Brewster, smiling, with short dark hair graying at the sides and a goatee."
+        widths={[320, 640, 800]}
+        sizes="(min-width: 48rem) 20rem, (min-width: 40rem) 16rem, 14rem"
+        loading="eager"
+      />
+    </div>
 
     {
       bill.map(({ heading, engagements }) => (
@@ -140,6 +152,12 @@ const bill = [
     font-weight: 700;
     line-height: 0.74;
     color: var(--accent);
+  }
+
+  .portrait {
+    border: 2px solid var(--gilt);
+    outline: 1px solid var(--gilt);
+    outline-offset: 4px;
   }
 
   .engagement {
