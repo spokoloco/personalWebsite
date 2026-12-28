@@ -34,7 +34,7 @@ const projects = defineCollection({
       opened: z.coerce.date().optional(),
       /** Listed on the cover. */
       featured: z.boolean(),
-      /** Who the build record credits for the agent pull requests. */
+      /** Who gets the closing credit. */
       builtWith: z.string().optional(),
     })
     .refine(({ status, opened }) => status === "in-rehearsal" || opened, {

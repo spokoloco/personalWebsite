@@ -2,8 +2,7 @@
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import { credits } from "../../lib/build-record";
-import { getBuildRecord, getProjects } from "../../lib/get-projects";
+import { getProjects } from "../../lib/get-projects";
 import { longDate } from "../../lib/notes";
 import { statuses } from "../../lib/projects";
 import "../../styles/prose.css";
@@ -18,8 +17,6 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { id, data } = Astro.props.project;
 const { Content } = await render(Astro.props.project);
-const { generatedAt, projects } = await getBuildRecord();
-const credit = credits(projects[id], data.builtWith);
 const links = [
   { href: data.demo, label: "See the show" },
   { href: data.repo, label: "Read the script on GitHub" },
@@ -61,13 +58,10 @@ const links = [
     <div class="prose mt-8 text-lg leading-relaxed">
       <Content />
     </div>
-    {/* The page's one flourish: the build record, set as a playbill credit. */}
+    {/* The page's one flourish: a playbill credit. */}
     {
-      credit.length > 0 && (
-        <div class="credit font-display mt-14 py-6 text-center text-xl text-balance">
-          <p>{credit.join(" · ")}</p>
-          <p class="text-muted mt-1 text-base">As of {longDate(new Date(generatedAt))}</p>
-        </div>
+      data.builtWith && (
+        <p class="credit font-display mt-14 py-6 text-center text-xl">Built with {data.builtWith}</p>
       )
     }
     <p class="mt-10 text-lg">

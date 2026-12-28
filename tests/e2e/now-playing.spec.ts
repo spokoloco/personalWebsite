@@ -23,23 +23,16 @@ test("the cover lists only featured projects", async ({ page }) => {
   await expect(page.getByText("The agent-made test show")).toHaveCount(0);
 });
 
-test("a project with agent pull requests shows its build record", async ({ page }) => {
+test("a project shows its dates and who it was built with", async ({ page }) => {
   await page.goto("/now-playing/agent-made");
   await expect(page.getByText("Closed · Opened February 3, 2001")).toBeVisible();
-  await expect(
-    page.getByText(
-      "Built with Robots · 47 pull requests merged · 39 written by Robots · 6 reworked by hand",
-    ),
-  ).toBeVisible();
-  await expect(page.getByText("As of February 4, 2001")).toBeVisible();
+  await expect(page.getByText("Built with Robots")).toBeVisible();
 });
 
-test("a project without agent pull requests has no build record, and no links it lacks", async ({
-  page,
-}) => {
+test("a project without a credit or links leaves them out", async ({ page }) => {
   await page.goto("/now-playing/hand-made");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("The hand-made test show");
-  await expect(page.getByText(/merged|As of/)).toHaveCount(0);
+  await expect(page.getByText("Built with")).toHaveCount(0);
   await expect(page.getByRole("main").getByRole("link")).toHaveText(["All productions"]);
 });
 

@@ -11,4 +11,4 @@ featured: false
 builtWith: Robots
 ---
 
-Its build record has agent pull requests.
+It has a credit.

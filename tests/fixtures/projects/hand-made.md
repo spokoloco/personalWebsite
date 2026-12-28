@@ -8,4 +8,4 @@ started: 2001-01-01
 featured: true
 ---
 
-Its build record has no agent pull requests.
+It has no credit.
