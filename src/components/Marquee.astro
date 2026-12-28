@@ -1,0 +1,48 @@
+---
+import { statuses } from "../lib/projects";
+
+interface Props {
+  status: keyof typeof statuses;
+}
+
+const { status } = Astro.props;
+---
+
+<p class:list={["marquee font-display text-ink", status]}>{statuses[status]}</p>
+
+<style>
+  .marquee {
+    --size: 0.8125rem;
+    --bulb: radial-gradient(
+      circle closest-side,
+      #fffbea 28%,
+      var(--footlight) 46%,
+      color-mix(in srgb, var(--footlight) 35%, transparent) 62%,
+      transparent
+    );
+    /* A lit sign is dark in both themes, like the velvet. */
+    color-scheme: dark;
+    display: inline-block;
+    padding: calc(var(--size) + 0.375rem) calc(var(--size) + 0.875rem);
+    border-radius: 0.375rem;
+    background:
+      var(--bulb) 0 0 / var(--size) var(--size) round no-repeat,
+      var(--bulb) 0 100% / var(--size) var(--size) round no-repeat,
+      var(--bulb) 0 0 / var(--size) var(--size) no-repeat round,
+      var(--bulb) 100% 0 / var(--size) var(--size) no-repeat round,
+      var(--curtain-shade);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .now-playing {
+    box-shadow: 0 0 1.5rem color-mix(in srgb, var(--footlight) 45%, transparent);
+  }
+
+  /* Only a show that is playing has its bulbs on. */
+  .in-rehearsal,
+  .closed {
+    --bulb: radial-gradient(circle closest-side, var(--muted) 40%, transparent 56%);
+  }
+</style>

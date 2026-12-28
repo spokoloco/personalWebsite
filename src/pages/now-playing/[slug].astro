@@ -1,0 +1,83 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { credits } from "../../lib/build-record";
+import { getBuildRecord, getProjects } from "../../lib/get-projects";
+import { longDate } from "../../lib/notes";
+import { statuses } from "../../lib/projects";
+import "../../styles/prose.css";
+
+export const getStaticPaths = (async () =>
+  (await getProjects()).map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }))) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { id, data } = Astro.props.project;
+const { Content } = await render(Astro.props.project);
+const { generatedAt, projects } = await getBuildRecord();
+const credit = credits(projects[id], data.builtWith);
+const links = [
+  { href: data.demo, label: "See the show" },
+  { href: data.repo, label: "Read the script on GitHub" },
+].filter(({ href }) => href);
+---
+
+<Base
+  title={`${data.title} · Brett Brewster`}
+  description={`${data.subject}. ${data.tagline}`}
+  image={`/og/now-playing/${id}.png`}
+>
+  <main class="mx-auto w-full max-w-[44rem] grow px-4 pt-10 pb-12 sm:px-10 sm:pt-16">
+    <h1
+      class="font-display text-[clamp(2.5rem,7vw,4.5rem)] leading-none font-semibold tracking-tight text-balance"
+    >
+      {data.title}
+    </h1>
+    <p class="font-display mt-4 text-xl sm:text-2xl">{data.subject}</p>
+    <p class="text-muted mt-4">
+      {statuses[data.status]}{data.opened && ` · Opened ${longDate(data.opened)}`}
+    </p>
+    <p class="text-muted">{data.stack.join(" · ")}</p>
+    {
+      links.length > 0 && (
+        <ul class="mt-4 flex flex-wrap gap-x-8 text-lg">
+          {links.map(({ href, label }) => (
+            <li>
+              <a
+                class="text-accent inline-flex min-h-11 items-center underline underline-offset-4"
+                {href}
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    <div class="prose mt-8 text-lg leading-relaxed">
+      <Content />
+    </div>
+    {/* The page's one flourish: the build record, set as a playbill credit. */}
+    {
+      credit.length > 0 && (
+        <div class="credit font-display mt-14 py-6 text-center text-xl text-balance">
+          <p>{credit.join(" · ")}</p>
+          <p class="text-muted mt-1 text-base">As of {longDate(new Date(generatedAt))}</p>
+        </div>
+      )
+    }
+    <p class="mt-10 text-lg">
+      <a class="text-accent underline underline-offset-4" href="/now-playing">All productions</a>
+    </p>
+  </main>
+</Base>
+
+<style>
+  .credit {
+    border-block: 3px dotted var(--gilt);
+  }
+</style>

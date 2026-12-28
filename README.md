@@ -2,7 +2,7 @@
 
 The portfolio of Brett Brewster. A Dramatis Labs production: software with a dramatic flair.
 
-The site is styled as a theatre playbill: a cover, The Company (about), Program Notes (write-ups), and Stage Door (contact). Projects come next.
+The site is styled as a theatre playbill: a cover, Now Playing (projects), The Company (about), Program Notes (write-ups), and Stage Door (contact).
 
 ## Run it
 
@@ -20,6 +20,7 @@ npm run dev
 | `npm run preview` | Serve the built site |
 | `npm run typecheck` | Check types with `astro check` |
 | `npm run lint` | Run ESLint |
+| `npm run check:links` | Check the built site for links to missing outside pages |
 | `npm test` | Run unit tests, then browser and accessibility tests against the built site |
 
 Before the first `npm test`, run `npx playwright install chromium` and `npm run build`.
