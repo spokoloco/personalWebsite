@@ -8,10 +8,20 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : "list",
   use: { baseURL },
-  webServer: {
-    // Without --ignore-lock, Astro moves the server to the background when a coding agent runs it.
-    command: "npm run preview -- --ignore-lock",
-    url: baseURL,
-    reuseExistingServer: !process.env.CI,
-  },
+  // Without --ignore-lock, Astro moves the server to the background when a coding agent runs it.
+  webServer: [
+    {
+      command: "npm run preview -- --ignore-lock",
+      url: baseURL,
+      reuseExistingServer: !process.env.CI,
+    },
+    {
+      // The site built from test notes, for notes.spec.ts.
+      command:
+        "npm run build -- --outDir dist-fixture && npm run preview -- --outDir dist-fixture --port 4322 --ignore-lock",
+      env: { NOTES_DIR: "tests/fixtures/notes" },
+      url: "http://localhost:4322",
+      reuseExistingServer: false,
+    },
+  ],
 });

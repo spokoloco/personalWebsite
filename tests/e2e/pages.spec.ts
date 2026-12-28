@@ -5,6 +5,7 @@ import { expect, test } from "@playwright/test";
 const pages = [
   { path: "/", title: "Brett Brewster · Senior software engineer", heading: "Brett Brewster" },
   { path: "/company", title: "The Company · Brett Brewster", heading: "The Company" },
+  { path: "/notes", title: "Program Notes · Brett Brewster", heading: "Program Notes" },
   { path: "/stage-door", title: "Stage Door · Brett Brewster", heading: "Stage Door" },
   {
     path: "/404",
@@ -51,6 +52,7 @@ test("every page in the sitemap has its own share image, and links to no missing
   expect(paths.map((path) => path.replace(/(.)\/$/, "$1")).sort()).toEqual([
     "/",
     "/company",
+    "/notes",
     "/stage-door",
   ]);
 

@@ -8,9 +8,10 @@ interface Props {
 const { onStage = false } = Astro.props;
 const links = [
   { href: "/company", label: "The Company" },
+  { href: "/notes", label: "Program Notes" },
   { href: "/stage-door", label: "Stage Door" },
 ];
-const here = Astro.url.pathname.replace(/\/$/, "");
+const here = `/${Astro.url.pathname.split("/")[1]}`;
 ---
 
 <header
@@ -28,14 +29,16 @@ const here = Astro.url.pathname.replace(/\/$/, "");
     </span>
   </a>
   <nav aria-label="Main" class="max-md:order-last max-md:w-full">
-    <ul class="flex gap-x-6">
+    {/* On phones the gaps shrink so the links share one line down to 360px. Below that they
+        take two, and the height is reserved so the page does not jump when the font arrives. */}
+    <ul class="flex flex-wrap gap-x-6 max-sm:gap-x-[clamp(0.625rem,50vw-10.7rem,1.5rem)] max-[359px]:min-h-22">
       {
         links.map(({ href, label }) => (
           <li>
             <a
               {href}
-              aria-current={here === href ? "page" : undefined}
-              class="font-display inline-flex min-h-11 items-center text-lg decoration-(--gilt) decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline"
+              aria-current={here === href ? (Astro.url.pathname.replace(/\/$/, "") === href ? "page" : "true") : undefined}
+              class="font-display inline-flex min-h-11 items-center text-lg max-sm:text-base decoration-(--gilt) decoration-2 underline-offset-8 hover:underline aria-[current]:underline"
             >
               {label}
             </a>
