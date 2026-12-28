@@ -1,87 +1,148 @@
 ---
+import { pages } from "../data/pages";
 import Base from "../layouts/Base.astro";
+
+const program = [
+  { href: "/company", name: "The Company", about: "Meet the cast of one" },
+  { href: "/stage-door", name: "Stage Door", about: "Where to find me" },
+];
 ---
 
-<Base
-  title="Brett Brewster · Dramatis Labs"
-  description="The portfolio of Brett Brewster is in rehearsal. Curtain up soon."
->
+<Base title={pages.home.title} description={pages.home.description} image="/og/home.png" onStage>
   <main class="flex grow flex-col">
-    <div class="house grid grow place-items-center px-4 py-24">
-      <div class="curtain" aria-hidden="true"></div>
-      <div class="valance" aria-hidden="true"></div>
-      <h1
-        class="font-display text-curtain-ink relative text-center text-[clamp(3.25rem,13vw,10rem)] leading-[0.95] font-semibold tracking-tight text-balance"
-      >
-        Curtain up soon
-      </h1>
+    <div class="house">
+      <div class="drape" aria-hidden="true"></div>
+      <div class="drape right" aria-hidden="true"></div>
+      <div class="swags" aria-hidden="true"></div>
+      <div class="billing">
+        <h1
+          class="font-display text-[clamp(3rem,9vw,9rem)] leading-[0.92] font-semibold tracking-tight"
+        >
+          Brett Brewster
+        </h1>
+        <p class="font-display mt-6 text-lg sm:mt-8 sm:text-3xl">
+          There are no small parts.
+          <span class="block">That goes for software, too.</span>
+        </p>
+        <p class="text-muted mt-6 sm:text-lg">Senior software engineer</p>
+      </div>
     </div>
-    <p class="font-display px-4 pt-8 text-center text-xl text-balance sm:text-2xl">
-      Software with a dramatic flair.
-    </p>
+    <script is:inline>
+      // The curtains part on the first visit only. Without storage or scripts they are already open.
+      try {
+        if (!localStorage.getItem("curtains-parted")) {
+          localStorage.setItem("curtains-parted", "yes");
+          document.querySelector(".house").classList.add("premiere");
+        }
+      } catch {}
+    </script>
+
+    <section class="mx-auto w-full max-w-4xl px-4 pt-16 sm:px-10 sm:pt-24" aria-labelledby="program">
+      <h2 id="program" class="font-display text-3xl font-semibold sm:text-4xl">The program</h2>
+      <ul class="mt-6">
+        {
+          program.map(({ href, name, about }) => (
+            <li>
+              <a href={href} class="group flex flex-wrap items-baseline gap-x-3 py-3">
+                <span class="font-display text-accent text-2xl underline-offset-4 group-hover:underline sm:text-3xl">
+                  {name}
+                </span>
+                <span class="leader max-sm:hidden" aria-hidden="true" />
+                <span class="max-sm:w-full sm:text-lg">{about}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="mx-auto w-full max-w-4xl px-4 pt-14 pb-12 sm:px-10" aria-labelledby="playing">
+      <h2 id="playing" class="font-display text-3xl font-semibold sm:text-4xl">Now Playing</h2>
+      <p class="mt-4 max-w-[60ch] sm:text-lg">
+        Nothing has opened yet. The first production is this site, and you can{" "}
+        <a
+          class="text-accent underline underline-offset-4"
+          href="https://github.com/spokoloco/personalWebsite">watch the rehearsal on GitHub</a
+        >.
+      </p>
+    </section>
   </main>
 </Base>
 
 <style>
   .house {
-    --fold: clamp(3.5rem, 8vw, 7rem);
-    --gap: 2.25rem;
+    --swag: clamp(10rem, 25vw, 20rem);
     position: relative;
     isolation: isolate;
-    overflow: hidden;
-    min-height: 24rem;
-    background: linear-gradient(to top, var(--footlight), var(--stage) 6rem);
+    display: grid;
+    place-items: center;
+    min-height: clamp(27rem, 74svh, 46rem);
+    padding: calc(var(--swag) * 0.5 + 1.5rem) 1rem 4rem;
+    text-align: center;
   }
 
-  .curtain,
-  .valance {
-    position: absolute;
-    z-index: -1;
-    background: repeating-linear-gradient(
-      90deg,
-      var(--curtain-shade) 0,
-      var(--curtain) calc(var(--fold) * 0.45),
-      var(--curtain) calc(var(--fold) * 0.6),
-      var(--curtain-shade) var(--fold)
-    );
-    /* A solid sheet on top, one rounded scallop per fold along the hem. */
-    mask:
-      linear-gradient(#000 0 0) top / 100% calc(100% - var(--hem) + 1px) no-repeat,
-      radial-gradient(50% 100% at 50% 0, #000 97%, transparent) 0 100% / var(--fold) var(--hem)
-        repeat-x;
-  }
-
-  .curtain {
-    --hem: 0.9rem;
-    inset: 0 0 var(--gap);
-    /* The page's one flourish: the curtain lifts just enough to show the light behind it. */
-    animation: peek 1.6s 0.4s cubic-bezier(0.3, 0, 0.2, 1) backwards;
-  }
-
-  .curtain::after {
+  /* Stage light. It fades to nothing on every side, so the stage has no edge against the page. */
+  .house::before {
     content: "";
     position: absolute;
-    inset: auto 0 1.5rem;
-    height: 0.375rem;
-    background: var(--gilt);
+    inset: 0;
+    z-index: -2;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--footlight) 32%, transparent),
+      color-mix(in srgb, var(--footlight) 17%, transparent) 40%,
+      color-mix(in srgb, var(--footlight) 5%, transparent) 72%,
+      transparent
+    );
   }
 
-  .valance {
-    --hem: 2rem;
-    inset: 0 0 auto;
-    height: 4rem;
-    filter: brightness(0.8);
+  .drape,
+  .swags {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    filter: drop-shadow(0 0.5rem 0.75rem rgb(0 0 0 / 0.35));
   }
 
-  @keyframes peek {
+  .drape {
+    left: 0;
+    width: clamp(3.5rem, 20vw, 18rem);
+    height: 100%;
+    background: url("../assets/stage/drape.webp") 0 0 / 100% 100% no-repeat;
+  }
+
+  .drape.right {
+    right: 0;
+    left: auto;
+    rotate: y 180deg;
+  }
+
+  .swags {
+    inset-inline: 0;
+    height: calc(var(--swag) * 0.7);
+    background: url("../assets/stage/swag.webp") 0 0 / var(--swag) auto round no-repeat;
+  }
+
+  /* The page's one flourish. The text is in front and never waits for it. */
+  .premiere .drape {
+    animation: part 1.8s 0.2s cubic-bezier(0.3, 0, 0.2, 1) backwards;
+  }
+
+  @keyframes part {
     from {
-      transform: translateY(var(--gap));
+      width: clamp(4.25rem, 23vw, 21rem);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .curtain {
+    .premiere .drape {
       animation: none;
     }
+  }
+
+  .leader {
+    flex: 1;
+    min-width: 2rem;
+    border-bottom: 3px dotted var(--gilt);
   }
 </style>

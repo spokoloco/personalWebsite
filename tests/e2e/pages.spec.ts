@@ -3,7 +3,9 @@ import { expect, test } from "@playwright/test";
 
 // Checks every page has to pass. Add new routes here.
 const pages = [
-  { path: "/", title: "Brett Brewster · Dramatis Labs", heading: "Curtain up soon" },
+  { path: "/", title: "Brett Brewster · Senior software engineer", heading: "Brett Brewster" },
+  { path: "/company", title: "The Company · Brett Brewster", heading: "The Company" },
+  { path: "/stage-door", title: "Stage Door · Brett Brewster", heading: "Stage Door" },
   {
     path: "/404",
     title: "Scene not found · Brett Brewster",
@@ -39,6 +41,34 @@ for (const { path, title, heading } of pages) {
     });
   });
 }
+
+test("every page in the sitemap has its own share image, and links to no missing page", async ({
+  page,
+  request,
+}) => {
+  const sitemap = await (await request.get("/sitemap-0.xml")).text();
+  const paths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => new URL(m[1]!).pathname);
+  expect(paths.map((path) => path.replace(/(.)\/$/, "$1")).sort()).toEqual([
+    "/",
+    "/company",
+    "/stage-door",
+  ]);
+
+  const images = new Set<string>();
+  for (const path of paths) {
+    await page.goto(path);
+    const image = await page.locator('meta[property="og:image"]').getAttribute("content");
+    images.add(image!);
+    const response = await request.get(new URL(image!).pathname);
+    expect(response.headers()["content-type"]).toContain("image/png");
+
+    const links = await page
+      .locator('a[href^="/"]')
+      .evaluateAll((anchors) => anchors.map((a) => a.getAttribute("href")!));
+    for (const link of links) expect((await request.get(link)).status(), link).toBe(200);
+  }
+  expect(images.size).toBe(paths.length);
+});
 
 test("an unknown address gets the 404 page", async ({ page }) => {
   const response = await page.goto("/no-such-scene");

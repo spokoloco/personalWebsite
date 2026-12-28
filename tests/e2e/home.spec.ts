@@ -1,12 +1,17 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
-test("the curtain holds still when reduced motion is on", async ({ page }) => {
-  const running = () => page.evaluate(() => document.getAnimations().length);
+const running = (page: Page) => page.evaluate(() => document.getAnimations().length);
 
+test("the curtains part on the first visit only", async ({ page }) => {
   await page.goto("/");
-  expect(await running()).toBe(1);
+  expect(await running(page)).toBe(2);
 
-  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();
-  expect(await running()).toBe(0);
+  expect(await running(page)).toBe(0);
+});
+
+test("the curtains are already open when reduced motion is on", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  expect(await running(page)).toBe(0);
 });

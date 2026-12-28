@@ -54,13 +54,14 @@ for (const [system, before, after] of [
     // Sliding it back hands control to the system again.
     await dimmer(page).click();
     expect(await background(page)).toBe(before);
-    expect(await page.evaluate(() => localStorage.length)).toBe(0);
+    expect(await page.evaluate(() => localStorage.getItem("house-lights"))).toBeNull();
   });
 }
 
 test("the logo's own dark colors switch with the dimmer", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
-  await page.goto("/");
+  // Not the cover, whose header sits on dark velvet in both themes.
+  await page.goto("/company");
   expect(await logoColor(page)).toBe("184,137,43");
   await dimmer(page).click();
   await expect.poll(() => logoColor(page)).toBe("217,168,74");

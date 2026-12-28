@@ -1,28 +1,31 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import sharp from "sharp";
+import { describe, expect, it, test } from "vitest";
 
-// axe cannot judge text that sits on a gradient, so the curtain's contrast is checked here.
 const css = readFileSync("src/styles/tokens.css", "utf8");
 
 type Theme = "light" | "dark";
 
-function luminance(theme: Theme, token: string): number {
+function hexOf(theme: Theme, token: string): string {
   const pair = css.match(new RegExp(`--${token}: light-dark\\(#([0-9a-f]{6}), #([0-9a-f]{6})\\);`));
   const hex = pair?.[theme === "light" ? 1 : 2];
   if (!hex) throw new Error(`Token --${token} not found`);
-  const [r, g, b] = [0, 2, 4].map((i) => {
-    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+  return hex;
+}
+
+function luminance(channels: number[]): number {
+  const [r, g, b] = channels.map((value) => {
+    const c = value / 255;
     return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
   }) as [number, number, number];
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
-function contrast(theme: Theme, a: string, b: string): number {
-  const [hi, lo] = [luminance(theme, a), luminance(theme, b)].sort((x, y) => y - x) as [
-    number,
-    number,
-  ];
-  return (hi + 0.05) / (lo + 0.05);
+const tokenLuminance = (theme: Theme, token: string) =>
+  luminance([...Buffer.from(hexOf(theme, token), "hex")]);
+
+function contrast(a: number, b: number): number {
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
 describe.each<Theme>(["light", "dark"])("%s theme", (theme) => {
@@ -30,10 +33,21 @@ describe.each<Theme>(["light", "dark"])("%s theme", (theme) => {
     ["ink", "paper"],
     ["muted", "paper"],
     ["accent", "paper"],
-    ["curtain-ink", "curtain"],
-    ["curtain-ink", "curtain-shade"],
-    ["curtain-ink", "stage"],
   ])("%s on %s meets WCAG AA", (text, background) => {
-    expect(contrast(theme, text, background)).toBeGreaterThanOrEqual(4.5);
+    expect(
+      contrast(tokenLuminance(theme, text), tokenLuminance(theme, background)),
+    ).toBeGreaterThanOrEqual(4.5);
   });
+});
+
+// axe cannot judge text that sits on an image, so the cover's velvet header is checked here.
+test.each(["ink", "muted"])("%s is readable on the brightest fold of the header", async (text) => {
+  const { data, info } = await sharp("src/assets/stage/pleat.webp")
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  let brightest = 0;
+  for (let i = 0; i < data.length; i += info.channels)
+    brightest = Math.max(brightest, luminance([...data.subarray(i, i + 3)]));
+  expect(contrast(tokenLuminance("dark", text), brightest)).toBeGreaterThanOrEqual(4.5);
 });
