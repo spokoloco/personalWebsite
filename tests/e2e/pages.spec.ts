@@ -6,6 +6,11 @@ const pages = [
   { path: "/", title: "Brett Brewster · Senior software engineer", heading: "Brett Brewster" },
   { path: "/company", title: "The Company · Brett Brewster", heading: "The Company" },
   { path: "/notes", title: "Program Notes · Brett Brewster", heading: "Program Notes" },
+  {
+    path: "/notes/empty-report",
+    title: "An empty report is not an all-clear · Brett Brewster",
+    heading: "An empty report is not an all-clear",
+  },
   { path: "/stage-door", title: "Stage Door · Brett Brewster", heading: "Stage Door" },
   {
     path: "/404",
@@ -53,6 +58,7 @@ test("every page in the sitemap has its own share image, and links to no missing
     "/",
     "/company",
     "/notes",
+    "/notes/empty-report",
     "/stage-door",
   ]);
 
