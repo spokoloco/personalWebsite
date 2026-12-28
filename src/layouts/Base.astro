@@ -1,4 +1,6 @@
 ---
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -23,8 +25,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
+    {/* Inline so a saved theme applies before first paint. src/scripts/theme.ts writes the key. */}
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem("house-lights");
+        if (theme === "light" || theme === "dark") document.documentElement.style.colorScheme = theme;
+      } catch {}
+    </script>
   </head>
   <body class="bg-paper text-ink flex min-h-svh flex-col font-sans">
+    <Header />
     <slot />
+    <Footer />
   </body>
 </html>

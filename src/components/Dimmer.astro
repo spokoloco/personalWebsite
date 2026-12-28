@@ -1,0 +1,76 @@
+---
+// The house lights. Follows the visitor's system theme until they slide it.
+---
+
+<button
+  type="button"
+  role="switch"
+  aria-checked="true"
+  data-dimmer
+  hidden
+  class="dimmer -mr-1 flex min-h-11 cursor-pointer items-center gap-3 p-1 text-sm"
+>
+  <span class="max-sm:sr-only">House lights</span>
+  <span class="track" aria-hidden="true"><span class="knob"></span></span>
+</button>
+
+<script>
+  import { setTheme, storedTheme, systemTheme } from "../scripts/theme";
+
+  const dimmer = document.querySelector<HTMLButtonElement>("[data-dimmer]");
+  if (dimmer) {
+    const current = () => storedTheme() ?? systemTheme();
+    const show = (theme: string) => dimmer.setAttribute("aria-checked", String(theme === "light"));
+
+    show(current());
+    dimmer.hidden = false;
+    dimmer.addEventListener("click", () => {
+      const next = dimmer.getAttribute("aria-checked") === "true" ? "dark" : "light";
+      setTheme(next);
+      show(next);
+    });
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => show(current()));
+  }
+</script>
+
+<style>
+  .dimmer[hidden] {
+    display: none;
+  }
+
+  .track {
+    position: relative;
+    width: 3.5rem;
+    height: 1.75rem;
+    border: 2px solid var(--ink);
+    border-radius: 0.375rem;
+    /* The slot the slider runs in, lit up to the knob. */
+    background: linear-gradient(var(--ink) 0 0) center / 2.25rem 2px no-repeat;
+  }
+
+  .knob {
+    position: absolute;
+    inset: 0.125rem auto 0.125rem 0.1875rem;
+    width: 0.875rem;
+    border-radius: 0.125rem;
+    background: linear-gradient(90deg, transparent 40%, var(--paper) 40% 60%, transparent 60%) var(--ink);
+    transition: translate 0.2s ease-out;
+  }
+
+  [aria-checked="true"] .knob {
+    translate: 2rem;
+    box-shadow: 0 0 0.75rem 0.125rem var(--gilt);
+  }
+
+  @media (forced-colors: active) {
+    .knob {
+      background: ButtonText;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .knob {
+      transition: none;
+    }
+  }
+</style>
