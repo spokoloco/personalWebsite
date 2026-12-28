@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-28T22:31:49.152Z",
+  "generatedAt": "2026-12-28T22:44:32.300Z",
   "projects": {
     "this-site": {
-      "prsMerged": 5,
-      "agentAuthored": 5,
+      "prsMerged": 6,
+      "agentAuthored": 6,
       "humanReworked": 0
     }
   }
