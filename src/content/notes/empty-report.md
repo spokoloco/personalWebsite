@@ -1,5 +1,5 @@
 ---
-title: An empty report is not an all-clear
+title: An Empty Report Is Not an All-Clear
 description: My morning briefing had nothing to report for 47 days. It should have.
 published: 2026-12-28
 tags: []
@@ -12,13 +12,13 @@ In the summer of 2026, that section didn't appear for 47 days. I took it as good
 
 There were problems. The tool had committed fixes on at least four of those days, and the briefing never mentioned one of them.
 
-## Everything was green
+## Everything Was Green
 
 No alert told me. I realized errors were flying under the radar, so I went looking by hand.
 
 The tools themselves looked healthy. Every one was running, every file was fresh, and every exit code was 0. What gave it away was comparing the section headings across 37 old briefings. Auto-fix was there on June 18, and then it never came back.
 
-## Who erased the fixes?
+## Who Erased the Fixes?
 
 The fixer ran every hour and saved its results to a file. The briefing read that file once, the next morning.
 
@@ -35,7 +35,7 @@ So two different stories looked the same from my seat:
 
 Both were a blank space in the briefing, and I assumed the first one.
 
-## What catches it now
+## What Catches It Now
 
 **Results now outlive the next run.** The fixer keeps a rolling four-day window for the briefing, which is long enough to survive a long weekend.
 
@@ -49,7 +49,7 @@ Both were a blank space in the briefing, and I assumed the first one.
 
 There is no AI in the audit. It is a plain script that reads logs, so it costs nothing to run and gives the same answer every time.
 
-## Then the watcher needed watching
+## Then the Watcher Needed Watching
 
 The audit was scheduled for early Monday morning, when my computer was usually not logged on. It missed about half its runs. It now runs later, tries again when I log on, and checks its own schedule along with everything else.
 
@@ -57,7 +57,7 @@ In September I found the opposite problem. The error checker stopped on a Friday
 
 A good alarm has two jobs. It has to notice, and it has to be noticed.
 
-## The test that would have caught it
+## The Test That Would Have Caught It
 
 It isn't enough to check that a fix shows up in the results. It has to still be there after a run with nothing to do. That test has three steps:
 
