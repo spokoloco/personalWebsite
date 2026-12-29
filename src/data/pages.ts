@@ -1,7 +1,7 @@
 /** Titles and descriptions for the pages that are shared and indexed. */
 export const pages = {
   home: {
-    title: "Brett Brewster · Senior software engineer",
+    title: "Brett Brewster · Senior Software Engineer",
     description:
       "Brett Brewster is a senior software engineer. There are no small parts, and that goes for software, too.",
     card: "Brett Brewster",
