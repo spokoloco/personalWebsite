@@ -70,6 +70,8 @@ import Base from "../layouts/Base.astro";
     content: "";
     position: absolute;
     z-index: -1;
+    /* The glow reaches up over the header, so let clicks through to the links there. */
+    pointer-events: none;
     /* Centered on the bulb, 19% of the way down the picture. */
     inset: calc(19% - 17rem) calc(50% - 17rem) auto;
     height: 34rem;

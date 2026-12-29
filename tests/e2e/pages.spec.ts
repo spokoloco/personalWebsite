@@ -58,6 +58,17 @@ for (const { path, title, heading } of pages) {
       });
     }
 
+    for (const width of [320, 768, 1280]) {
+      test(`lets every link and button be clicked at ${width}px`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto(path);
+        // A trial click fails if something else, such as a decoration, covers the target.
+        for (const target of await page.locator("a:visible, button:visible").all()) {
+          await target.click({ trial: true, timeout: 3000 });
+        }
+      });
+    }
+
     test("does not scroll sideways at 320px", async ({ page }) => {
       await page.setViewportSize({ width: 320, height: 640 });
       await page.goto(path);
