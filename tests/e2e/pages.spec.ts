@@ -11,6 +11,11 @@ const pages = [
     title: "The Play Within a Play · Brett Brewster",
     heading: "The Play Within a Play",
   },
+  {
+    path: "/now-playing/gratitudinals",
+    title: "Gratitudinals · Brett Brewster",
+    heading: "Gratitudinals",
+  },
   { path: "/notes", title: "Program Notes · Brett Brewster", heading: "Program Notes" },
   {
     path: "/notes/empty-report",
@@ -92,6 +97,7 @@ test("every page in the sitemap has its own share image, and links to no missing
     "/notes",
     "/notes/empty-report",
     "/now-playing",
+    "/now-playing/gratitudinals",
     "/now-playing/this-site",
     "/stage-door",
   ]);

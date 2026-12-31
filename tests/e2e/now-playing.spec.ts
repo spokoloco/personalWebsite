@@ -29,10 +29,19 @@ test("a project shows its dates and who it was built with", async ({ page }) => 
   await expect(page.getByText("Built with Robots")).toBeVisible();
 });
 
-test("a project without a credit or links leaves them out", async ({ page }) => {
+test("a project shows its screenshots and their caption", async ({ page }) => {
+  await page.goto("/now-playing/agent-made");
+  const shots = page.getByRole("region", { name: "Screenshots" }).getByRole("img");
+  await expect(shots).toHaveCount(2);
+  await expect(shots.first()).toHaveAttribute("alt", "The first test shot");
+  await expect(page.getByText("Shots that only the tests see.")).toBeVisible();
+});
+
+test("a project without a credit, links, or screenshots leaves them out", async ({ page }) => {
   await page.goto("/now-playing/hand-made");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("The hand-made test show");
   await expect(page.getByText("Built with")).toHaveCount(0);
+  await expect(page.getByRole("figure")).toHaveCount(0);
   await expect(page.getByRole("main").getByRole("link")).toHaveText(["All productions"]);
 });
 
