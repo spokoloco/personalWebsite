@@ -40,4 +40,4 @@ Brett directs and Claude writes the code, the same arrangement as this website.
 
 ## Before Opening Night
 
-It runs in a browser so far. Next comes a rehearsal on a real phone, then the Play Store.
+It now runs on a real Android phone, and the first rehearsal there earned its keep. Restoring a backup and turning on the daily reminder both failed in ways the browser never showed. Both are fixed. Next comes a run of daily use, then the Play Store.
