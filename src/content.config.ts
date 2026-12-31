@@ -18,7 +18,7 @@ const notes = defineCollection({
 
 const projects = defineCollection({
   loader: glob({ pattern: "*.md", base: process.env.PROJECTS_DIR ?? "src/content/projects" }),
-  schema: z
+  schema: ({ image }) => z
     .object({
       title: z.string(),
       /** What it is in plain words, for a title that doesn't say. */
@@ -36,6 +36,9 @@ const projects = defineCollection({
       featured: z.boolean(),
       /** Who gets the closing credit. */
       builtWith: z.string().optional(),
+      /** Tall phone screenshots, shown side by side. */
+      shots: z.array(z.object({ src: image(), alt: z.string().min(1) })).optional(),
+      shotsCaption: z.string().optional(),
     })
     .refine(({ status, opened }) => status === "in-rehearsal" || opened, {
       message: "A project that is playing or closed needs an `opened` date",

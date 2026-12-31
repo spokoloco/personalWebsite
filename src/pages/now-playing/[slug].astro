@@ -1,5 +1,6 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import { Image } from "astro:assets";
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import { getProjects } from "../../lib/get-projects";
@@ -55,6 +56,30 @@ const links = [
         </ul>
       )
     }
+    {
+      data.shots && (
+        <figure class="mt-10">
+          {/* Narrow screens scroll the row, so it takes focus for keyboard users. */}
+          <div
+            class="shots flex gap-4 overflow-x-auto sm:gap-6"
+            role="region"
+            aria-label="Screenshots"
+            tabindex="0"
+          >
+            {data.shots.map(({ src, alt }) => (
+              <Image
+                class="shot h-auto w-56 shrink-0 sm:w-0 sm:min-w-0 sm:flex-1"
+                {src}
+                {alt}
+                widths={[224, 448, 672]}
+                sizes="224px"
+              />
+            ))}
+          </div>
+          {data.shotsCaption && <figcaption class="text-muted mt-3">{data.shotsCaption}</figcaption>}
+        </figure>
+      )
+    }
     <div class="prose mt-8 text-lg leading-relaxed">
       <Content />
     </div>
@@ -73,5 +98,10 @@ const links = [
 <style>
   .credit {
     border-block: 3px dotted var(--gilt);
+  }
+
+  .shot {
+    border: 1px solid var(--gilt);
+    border-radius: 0.75rem;
   }
 </style>
